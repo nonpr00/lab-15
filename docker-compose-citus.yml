@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  citus_coordinator:
+    image: citusdata/citus:12.1
+    container_name: citus_coordinator
+    ports:
+      - "55432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: news_analysis_pg
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - coordinator_data:/var/lib/postgresql/data
+    networks:
+      - citusnet
+    restart: unless-stopped
+
+
+  citus_worker1:
+    image: citusdata/citus:12.1
+    container_name: citus_worker1
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: news_analysis_pg
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - worker1_data:/var/lib/postgresql/data
+    networks:
+      - citusnet
+    restart: unless-stopped
+
+
+  citus_worker2:
+    image: citusdata/citus:12.1
+    container_name: citus_worker2
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: news_analysis_pg
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - worker2_data:/var/lib/postgresql/data
+    networks:
+      - citusnet
+    restart: unless-stopped
+
+
+networks:
+  citusnet:
+    driver: bridge
+
+
+volumes:
+  coordinator_data:
+  worker1_data:
+  worker2_data:

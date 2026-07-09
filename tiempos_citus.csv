@@ -1,0 +1,6 @@
+Query,Tipo,Tiempo_ms
+Q1,Búsqueda textual (multi-término),13.08
+Q2,Búsqueda con exclusión,12.2
+Q3,Ordenamiento simple (TOP 10),2.86
+Q4,Agregación por distribution key,3.69
+Q5,Agregación por atributo no dist.,3.42

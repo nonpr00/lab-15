@@ -1,0 +1,11 @@
+docker-compose-citus copy.yml
+docker-compose-mongodb.yml
+/venv
+/data
+init-mongodb.sh
+lab15_mongodb.ipynb
+
+queries_citus.sql
+
+lab15_citus_posible_complete.ipynb
+lab15_citus copy.ipynb
